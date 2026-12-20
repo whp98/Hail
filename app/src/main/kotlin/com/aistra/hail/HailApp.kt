@@ -12,6 +12,7 @@ import androidx.core.content.getSystemService
 import com.aistra.hail.app.AppManager
 import com.aistra.hail.app.HailData
 import com.aistra.hail.services.AutoFreezeService
+import com.aistra.hail.services.PersistentService
 import com.aistra.hail.utils.HDhizuku
 import com.aistra.hail.utils.HTarget
 
@@ -22,6 +23,17 @@ class HailApp : Application() {
         // DirtyDataUpdater.update(app)
         if (!HTarget.S) setAppTheme(HailData.appTheme)
         if (HailData.workingMode.startsWith(HailData.DHIZUKU)) HDhizuku.init()
+        setPersistentService(HailData.persistentNotification)
+    }
+
+    fun setPersistentService(
+        persistentNotification: Boolean = HailData.persistentNotification,
+        context: Context = app
+    ) {
+        HailData.persistentNotification = persistentNotification
+        val intent = Intent(app, PersistentService::class.java)
+        if (persistentNotification) ContextCompat.startForegroundService(context, intent)
+        else stopService(intent)
     }
 
     fun setAutoFreezeService(autoFreezeAfterLock: Boolean = HailData.autoFreezeAfterLock, context: Context = app) {

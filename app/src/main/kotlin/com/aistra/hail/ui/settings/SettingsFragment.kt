@@ -1,5 +1,6 @@
 package com.aistra.hail.ui.settings
 
+import android.Manifest
 import android.Manifest.permission.CHANGE_COMPONENT_ENABLED_STATE
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -99,6 +100,20 @@ class SettingsFragment : MainFragment(), MenuProvider {
                 },
                 titleId = R.string.action_biometric,
                 icon = Icons.Outlined.Fingerprint
+            )
+            switchPreference(
+                key = HailData.PERSISTENT_NOTIFICATION,
+                defaultValue = false,
+                onValueChange = { _, value ->
+                    app.setPersistentService(value)
+                    if (value && !HUI.isNotificationGranted()) {
+                        requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                    true
+                },
+                titleId = R.string.persistent_notification,
+                icon = Icons.Outlined.NotificationsActive,
+                summaryId = R.string.persistent_notification_description
             )
             horizontalDivider()
             preferenceCategory(key = "customize", title = { Text(text = stringResource(R.string.title_customize)) })
@@ -275,6 +290,7 @@ class SettingsFragment : MainFragment(), MenuProvider {
         @StringRes titleId: Int,
         enabled: Boolean = true,
         icon: ImageVector,
+        @StringRes summaryId: Int? = null
     ) = item(key = titleId, contentType = "SwitchPreference") {
         val state = rememberState()
         SwitchPreference(
@@ -282,7 +298,8 @@ class SettingsFragment : MainFragment(), MenuProvider {
             onValueChange = { if (onValueChange(state, it)) state.value = it },
             title = { Text(text = stringResource(titleId)) },
             enabled = enabled,
-            icon = { Icon(imageVector = icon, contentDescription = null) })
+            icon = { Icon(imageVector = icon, contentDescription = null) },
+            summary = { if (summaryId != null) Text(text = stringResource(summaryId)) })
     }
 
     private fun LazyListScope.switchPreference(
@@ -292,12 +309,14 @@ class SettingsFragment : MainFragment(), MenuProvider {
         @StringRes titleId: Int,
         enabled: Boolean = true,
         icon: ImageVector,
+        @StringRes summaryId: Int? = null
     ) = switchPreference(
         rememberState = { rememberPreferenceState(key, defaultValue) },
         onValueChange = onValueChange,
         titleId = titleId,
         enabled = enabled,
-        icon = icon
+        icon = icon,
+        summaryId = summaryId
     )
 
     private fun LazyListScope.listPreference(
