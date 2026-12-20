@@ -110,6 +110,13 @@
     <string name="grayscale_icon">Grayscale icon</string>
     <string name="compact_icon">Compact icon</string>
     <string name="action_biometric">Biometric login</string>
+    <string name="new_ui_wip">New UI is working in progress…</string>
+    <string name="legacy_ui">Legacy UI</string>
+    <string name="persistent_notification">Persistent notification</string>
+    <string name="persistent_notification_description">Keep Hail running in the background with a permanent notification</string>
+    <string name="persistent_notification_title">Hail is running</string>
+    <string name="persistent_notification_auto_freeze">Service is running</string>
+    <string name="persistent_notification_idle">Idle</string>
     <string name="msg_biometric">Login using your biometric credential</string>
     <string name="action_pin">Pin</string>
     <string name="action_unpin">Unpin</string>

@@ -99,11 +99,11 @@ fun HomeScreen(navController: NavController) {
 fun HomeContent(modifier: Modifier) = Column(
     modifier = modifier, verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
 ) {
-    Text(text = "New UI is working in progress...")
+    Text(text = stringResource(R.string.new_ui_wip))
     val context = LocalContext.current
     Button(onClick = {
         context.startActivity(Intent(context, MainActivityLegacy::class.java))
     }) {
-        Text(text = "Legacy UI")
+        Text(text = stringResource(R.string.legacy_ui))
     }
 }

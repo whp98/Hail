@@ -100,6 +100,7 @@ object HailData {
         MODE_PRIVAPP_DISABLE
     )
     const val BIOMETRIC_LOGIN = "biometric_login"
+    const val PERSISTENT_NOTIFICATION = "persistent_notification"
     const val APP_THEME = "app_theme"
     const val FOLLOW_SYSTEM = "follow_system"
     const val THEME_LIGHT = "theme_light"
@@ -150,6 +151,9 @@ object HailData {
     val filterState get() = sp.getString(FILTER_STATE, ACTION_NONE)!!
     val workingMode get() = sp.getString(WORKING_MODE, MODE_DEFAULT)!!
     val biometricLogin get() = sp.getBoolean(BIOMETRIC_LOGIN, false)
+    var persistentNotification
+        get() = sp.getBoolean(PERSISTENT_NOTIFICATION, false)
+        set(value) = sp.edit { putBoolean(PERSISTENT_NOTIFICATION, value) }
     val appTheme get() = sp.getString(APP_THEME, FOLLOW_SYSTEM)!!
     val iconPack get() = sp.getString(ICON_PACK, ACTION_NONE)!!
     val grayscaleIcon get() = sp.getBoolean(GRAYSCALE_ICON, true)

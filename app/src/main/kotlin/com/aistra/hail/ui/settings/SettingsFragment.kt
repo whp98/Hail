@@ -1,5 +1,6 @@
 package com.aistra.hail.ui.settings
 
+import android.Manifest
 import android.Manifest.permission.CHANGE_COMPONENT_ENABLED_STATE
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -99,6 +100,20 @@ class SettingsFragment : MainFragment(), MenuProvider {
                 },
                 titleId = R.string.action_biometric,
                 icon = Icons.Outlined.Fingerprint
+            )
+            switchPreference(
+                key = HailData.PERSISTENT_NOTIFICATION,
+                defaultValue = false,
+                onValueChange = { _, value ->
+                    app.setPersistentService(value)
+                    if (value && !HUI.isNotificationGranted()) {
+                        requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                    true
+                },
+                titleId = R.string.persistent_notification,
+                icon = Icons.Outlined.NotificationsActive,
+                summaryId = R.string.persistent_notification_description
             )
             horizontalDivider()
             preferenceCategory(key = "customize", title = { Text(text = stringResource(R.string.title_customize)) })

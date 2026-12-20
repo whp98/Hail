@@ -1,10 +1,13 @@
 package com.aistra.hail.utils
 
+import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.core.view.WindowInsetsCompat
 import com.aistra.hail.HailApp.Companion.app
@@ -39,4 +42,9 @@ object HUI {
         ?.setPrimaryClip(ClipData.newPlainText(app.getString(R.string.app_name), text))
 
     fun pasteText(): String? = app.getSystemService<ClipboardManager>()?.primaryClip?.getItemAt(0)?.text?.toString()
+
+    fun isNotificationGranted(): Boolean =
+        !HTarget.T || ContextCompat.checkSelfPermission(
+            app, Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED
 }

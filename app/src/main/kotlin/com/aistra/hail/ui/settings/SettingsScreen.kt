@@ -27,6 +27,7 @@ import com.aistra.hail.app.HailData.toEntry
 import com.aistra.hail.ui.components.AppDestinations.SETTINGS
 import com.aistra.hail.ui.components.NavigateUpButton
 import com.aistra.hail.utils.HShortcuts
+import com.aistra.hail.utils.HUI
 import me.zhanghai.compose.preference.ListPreference
 import me.zhanghai.compose.preference.ListPreferenceType
 import me.zhanghai.compose.preference.SwitchPreference
@@ -34,7 +35,10 @@ import me.zhanghai.compose.preference.rememberPreferenceState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(navController: NavController) {
+fun SettingsScreen(
+    navController: NavController,
+    requestNotificationPermission: () -> Unit = {}
+) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     Scaffold(modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection), topBar = {
         TopAppBar(
@@ -43,17 +47,28 @@ fun SettingsScreen(navController: NavController) {
             scrollBehavior = scrollBehavior
         )
     }) { contentPadding ->
-        SettingsContent(modifier = Modifier.fillMaxSize().padding(contentPadding))
+        SettingsContent(modifier = Modifier.fillMaxSize().padding(contentPadding), requestNotificationPermission = requestNotificationPermission)
     }
 }
 
 @Composable
-fun SettingsContent(modifier: Modifier) = LazyColumn(modifier = modifier) {
+fun SettingsContent(
+    modifier: Modifier,
+    requestNotificationPermission: () -> Unit = {}
+) = LazyColumn(modifier = modifier) {
     switchPreference(
         key = HailData.BIOMETRIC_LOGIN, defaultValue = HailData.biometricLogin, onValueChange = { value ->
             if (value) resetDynamicShortcuts()
             true
         }, titleId = R.string.action_biometric, icon = Icons.Outlined.Fingerprint
+    )
+    switchPreference(
+        key = HailData.PERSISTENT_NOTIFICATION, defaultValue = HailData.persistentNotification, onValueChange = { value ->
+            app.setPersistentService(value)
+            if (value && !HUI.isNotificationGranted()) requestNotificationPermission()
+            true
+        }, titleId = R.string.persistent_notification, icon = Icons.Outlined.NotificationsActive,
+        summaryId = R.string.persistent_notification_description
     )
     listPreference(
         key = HailData.APP_THEME,

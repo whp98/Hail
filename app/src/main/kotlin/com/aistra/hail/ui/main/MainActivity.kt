@@ -1,10 +1,13 @@
 package com.aistra.hail.ui.main
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.biometric.AuthenticationRequest
 import androidx.biometric.AuthenticationRequest.Companion.biometricRequest
@@ -32,6 +35,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_EXPANDED_LOWER_BOUND
+import com.aistra.hail.HailApp.Companion.app
 import com.aistra.hail.R
 import com.aistra.hail.app.HailData
 import com.aistra.hail.ui.about.AboutScreen
@@ -44,15 +48,23 @@ import com.aistra.hail.ui.home.HomeScreen
 import com.aistra.hail.ui.settings.SettingsScreen
 import com.aistra.hail.ui.theme.AppTheme
 import com.aistra.hail.utils.HUI
+import com.aistra.hail.utils.HTarget
 import me.zhanghai.compose.preference.ProvidePreferenceLocals
 import me.zhanghai.compose.preference.rememberPreferenceState
 
 class MainActivity : ComponentActivity() {
     private val appsViewModel by viewModels<AppsViewModel>()
+    private val requestNotificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge() // Comment this line to make 3-button navigation bar transparent
+        if (HTarget.T && !HUI.isNotificationGranted() &&
+            (HailData.persistentNotification || HailData.autoFreezeAfterLock)
+        ) {
+            requestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
         setContent {
             AppTheme {
                 var authenticated by rememberSaveable {
@@ -137,7 +149,11 @@ class MainActivity : ComponentActivity() {
             AppsScreen(model = appsViewModel, navController = navController)
         }
         composable(SETTINGS.route) {
-            SettingsScreen(navController = navController)
+            SettingsScreen(
+                navController = navController,
+                requestNotificationPermission = {
+                    requestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                })
         }
         composable(ABOUT.route) {
             AboutScreen(navController = navController)

@@ -97,6 +97,13 @@
     <string name="grayscale_icon">灰度图标</string>
     <string name="compact_icon">紧凑图标</string>
     <string name="action_biometric">生物识别登录</string>
+    <string name="new_ui_wip">新版界面制作中…</string>
+    <string name="legacy_ui">旧版界面</string>
+    <string name="persistent_notification">常驻通知</string>
+    <string name="persistent_notification_description">通过常驻通知让 Hail 保持在后台运行</string>
+    <string name="persistent_notification_title">Hail 运行中</string>
+    <string name="persistent_notification_auto_freeze">服务运行中</string>
+    <string name="persistent_notification_idle">空闲中</string>
     <string name="msg_biometric">使用您的生物识别凭证登录</string>
     <string name="action_pin">置顶</string>
     <string name="action_unpin">取消置顶</string>

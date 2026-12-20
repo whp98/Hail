@@ -52,7 +52,7 @@ android {
             isShrinkResources = true
             applicationIdSuffix = ".gp"
             if (!commitSubject.startsWith("[release]")) versionNameSuffix = "-g$commitHash"
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (signingConfigs.names.contains("release")) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             )
